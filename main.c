@@ -58,24 +58,36 @@ int main (void){
             int seconds;        
         
             sscanf(line, "ins %99[^|]|%99[^|]|%99[^|]|%d", after_song, title, artist, &seconds);
-            playlist_insert_after(&pl, after_song, title, artist, seconds);         
+            int success = playlist_insert_after(&pl, after_song, title, artist, seconds);         
+            if(success == -1){
+                printf("Not found: %s\n", after_song);
+            }
         
         } else if (strcmp(choice, "del") == 0){ //deletet song by title "del title"
             char title[63];
             sscanf(line, "del %63[^\n]", title); 
 
-            playlist_remove(&pl, title); 
+            int success = playlist_remove(&pl, title); 
+            if(success == -1){
+                printf("Not found: %s\n", title); 
+            }
             
         } else if (strcmp(choice, "up") == 0){ //move song position up "up title"
             char title[63];
             sscanf(line, "up %63[^\n]", title);
-            playlist_move_up(&pl, title);
+            
+            int success = playlist_move_up(&pl, title); 
+            if(success == -1){
+                printf("Not found: %s\n", title); 
+            }
 
         } else if (strcmp(choice, "q") == 0){ //quit
             playlist_save(&pl, "playlist.txt"); 
 
             doing = 9; 
             break; 
+        } else{
+            printf("Unknown command. Type 'p' to print.\n");
         }
 
     }while (doing == 1);

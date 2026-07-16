@@ -142,16 +142,15 @@ int playlist_remove(Playlist   *pl, const char *title){
         free(temp); 
         pl->count--; 
         return 0; 
-    }
-
-    //if the title is at the end of the playlist
-    if(strcmp(pl->tail->title, title) == 0){
+    } else if (strcmp(pl->tail->title, title) == 0){//if the title is at the end of the playlist
         Song *temp = pl->tail;
         pl->tail = pl->tail->prev; 
         pl->tail->next = NULL; 
         free(temp);
         pl->count--;
         return 0;
+    } else {
+        return -1; 
     }
 
     //search for it in the middle of the playlist: 

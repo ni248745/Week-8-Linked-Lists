@@ -334,6 +334,7 @@ int playlist_load(Playlist   *pl, const char *path){
         sscanf(line, "%99[^|]|%99[^|]|%d", title, artist, &seconds); 
         playlist_append(pl, title, artist, seconds); 
     }
+    fclose(file); 
     return 0; 
 }
 

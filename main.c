@@ -9,18 +9,8 @@ int main (void){
     char line[128]; 
     int doing = 1; 
     char choice[10];
-
-    FILE *file; 
-    file = fopen("playlist.txt", "r");
-    if(file!= NULL){
-
-    } else {
-        file = fopen("playlist.txt", "w"); 
-        if(file == NULL){
-            printf("file making error"); 
-            return 0; 
-        }
-    }
+    
+    playlist_load(&pl, "playlist.txt"); 
 
     do{
         fgets(line, sizeof(line), stdin); 
@@ -90,12 +80,7 @@ int main (void){
 
     }while (doing == 1);
 
-
-    //free the songs
-    while(pl.head != NULL){
-        Song *temp = pl.head; 
-        pl.head = pl.head->next; 
-        free(temp);
-    }
+    playlist_free(&pl); 
+    
     return 0; 
 }
